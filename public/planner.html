@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your route – CoolRunnings</title>
+<meta name="description" content="Random walking, running and cycling routes that go past the interesting stuff: history, charming streets, good views and museums.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="planner">
+<aside>
+  <header><a class="logo" href="index.html"><img src="icon.svg" alt="" width="34" height="34">CoolRunnings</a></header>
+  <form id="trip" novalidate>
+        <div class="field">
+          <label for="start">Your starting location</label>
+          <div class="combo"><input id="start" name="start" type="text" autocomplete="off" spellcheck="false" placeholder="Address or place">
+            <button type="button" class="inline" data-here>Use mine</button></div>
+        </div>
+        <div class="field">
+          <label for="end">Destination <small>optional</small></label>
+          <div class="combo"><input id="end" name="end" type="text" autocomplete="off" spellcheck="false" placeholder="Back to the start">
+            <button type="button" class="inline" data-clear-end hidden>Clear</button></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="distance">Distance <small>at most</small></label>
+            <div class="num-in"><input id="distance" name="distance" type="number" inputmode="decimal" min="0" step="any">
+              <select name="units" aria-label="Units"><option>mi</option><option>km</option></select></div>
+          </div>
+          <fieldset class="field"><legend>Route type</legend><div class="modes"><label><input type="radio" name="mode" value="walk"><span>Walk</span></label><label><input type="radio" name="mode" value="run"><span>Run</span></label><label><input type="radio" name="mode" value="bike"><span>Bike</span></label></div></fieldset>
+        </div>
+        <fieldset class="field"><legend>Go past</legend><div id="cats" class="chips"></div></fieldset>
+        <label class="check"><input type="checkbox" name="flat"> Avoid hills</label>
+        <div class="bar"><div><strong id="total"></strong> <span id="time"></span></div><button id="remake" type="submit">Make route</button></div>
+  </form>
+  <div id="details" hidden>
+    <section class="coolbox"><h2>Cool factor</h2><div class="score"><b id="cool"></b><span>/100</span></div><ul id="parts"></ul></section>
+    <section><h2>Stops</h2><ol id="stops" class="places"></ol><p id="nostops" hidden>Nothing notable is mapped nearby, so this is a plain route. Try a longer distance or more interests.</p>
+      <details id="extras"><summary></summary><ol id="extralist" class="places"></ol></details></section>
+    <section id="ways"><h2>Way types</h2><div id="waybar"></div><ul id="waylist"></ul></section>
+    <section id="elevation" hidden><div class="split"><h2>Elevation</h2><p><span aria-label="Climb">↗ <b id="up"></b></span><span aria-label="Descent">↘ <b id="down"></b></span></p></div>
+      <div id="profile" role="slider" tabindex="0" aria-label="Position along the route" aria-valuemin="0">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="profile-area"/><polyline id="profile-line"/></svg>
+        <div id="cursor" hidden><i></i></div><div id="readout" hidden></div>
+      </div>
+      <div id="ticks"></div></section>
+    <p class="fine">Map data can be out of date. Check closures, private land and conditions as you go.</p>
+  </div>
+</aside>
+<main>
+  <div class="top"><h1 id="title">Your route</h1><button id="share" class="primary" type="button" title="Same stops; Google picks the streets between them" hidden>Copy Google Maps link</button></div>
+  <div class="mapwrap"><div id="map" aria-label="Route map"></div><div id="status" role="status" hidden><i></i><span id="status-text"></span></div></div>
+</main>
+<script type="module" src="js/planner-page.js"></script>
+</body>
+</html>

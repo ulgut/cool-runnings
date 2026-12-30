@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoolRunnings: random routes past the good stuff</title>
+<meta name="description" content="Random walking, running and cycling routes that go past the interesting stuff: history, charming streets, good views and museums.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+<header><a class="logo" href="index.html"><img src="icon.svg" alt="" width="34" height="34">CoolRunnings</a></header>
+<main>
+  <div class="hero">
+    <div class="ask">
+      <div class="intro">
+        <h1>Random routes, the interesting way round</h1>
+        <p>Walk, run or bike past history, charming streets and good views, on roads and paths that suit how you’re travelling.</p>
+      </div>
+      <form id="trip" novalidate>
+        <div class="field">
+          <label for="start">Your starting location</label>
+          <div class="combo"><input id="start" name="start" type="text" autocomplete="off" spellcheck="false" placeholder="Address or place">
+            <button type="button" class="inline" data-here>Use mine</button></div>
+        </div>
+        <div class="field">
+          <label for="end">Destination <small>optional</small></label>
+          <div class="combo"><input id="end" name="end" type="text" autocomplete="off" spellcheck="false" placeholder="Back to the start">
+            <button type="button" class="inline" data-clear-end hidden>Clear</button></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="distance">Distance <small>at most</small></label>
+            <div class="num-in"><input id="distance" name="distance" type="number" inputmode="decimal" min="0" step="any">
+              <select name="units" aria-label="Units"><option>mi</option><option>km</option></select></div>
+          </div>
+          <fieldset class="field"><legend>Route type</legend><div class="modes"><label><input type="radio" name="mode" value="walk"><span>Walk</span></label><label><input type="radio" name="mode" value="run"><span>Run</span></label><label><input type="radio" name="mode" value="bike"><span>Bike</span></label></div></fieldset>
+        </div>
+        <button class="primary" type="submit">Generate route</button>
+      </form>
+    </div>
+    <div id="map" aria-label="Map. Click to choose a start or destination."></div>
+  </div>
+</main>
+<footer>
+  <p>Places and roads come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. CoolRunnings itself stores nothing outside your browser.</p>
+</footer>
+<div id="status" role="status" hidden><i></i><span id="status-text"></span></div>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>
